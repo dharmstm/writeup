@@ -14,16 +14,18 @@ function notify(message) {
 const cache = new Map();
 function read(key, fallback) {
   try {
-    return cache.get(key) ?? JSON.parse(localStorage.getItem('dharmstm:' + key)) ?? fallback;
+    const value = cache.get(key) ?? JSON.parse(localStorage.getItem('dharmstm:' + key));
+    return Array.isArray(value) ? value.filter((id) => typeof id === 'string') : fallback;
   } catch {
     return cache.get(key) ?? fallback;
   }
 }
 function save(key, value) {
-  cache.set(key, value);
   try {
     localStorage.setItem('dharmstm:' + key, JSON.stringify(value));
+    cache.delete(key);
   } catch {
+    cache.set(key, value);
     notify('Storage is unavailable. Changes will not persist.');
   }
 }
@@ -113,17 +115,28 @@ function sync() {
 }
 sync();
 const library = $('#writeups') ? initLibrary(saved, read('recent', [])) : null;
-addEventListener('pageshow', (event) => {
-  if (!event.persisted) return;
-  cache.clear();
+function reloadSaved() {
   saved.clear();
   read('saved', []).forEach((id) => saved.add(id));
+}
+function refreshPreferences() {
+  reloadSaved();
   sync();
   library?.refresh(read('recent', []));
   try {
     document.documentElement.dataset.theme = localStorage.getItem('dharmstm:theme') || 'dark';
   } catch {}
   labelTheme();
+}
+addEventListener('pageshow', (event) => {
+  if (event.persisted) refreshPreferences();
+});
+addEventListener('storage', ({ key, storageArea }) => {
+  if (storageArea !== localStorage || (key && !key.startsWith('dharmstm:'))) return;
+  if (key === null) cache.clear();
+  else cache.delete(key.slice('dharmstm:'.length));
+  if (key === null || ['dharmstm:saved', 'dharmstm:recent', 'dharmstm:theme'].includes(key))
+    refreshPreferences();
 });
 async function copy(url) {
   try {
@@ -142,6 +155,7 @@ document.addEventListener('click', async (e) => {
   }
   const id = button.dataset.save;
   if (id) {
+    reloadSaved();
     if (saved.has(id)) saved.delete(id);
     else saved.add(id);
     notify(saved.has(id) ? 'Bookmark saved' : 'Bookmark removed');

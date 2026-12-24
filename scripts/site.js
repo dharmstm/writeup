@@ -35,7 +35,9 @@ function inventory() {
   for (const w of items) {
     if (
       !files.includes(w.pdfPath) ||
-      !categories[w.platform] ||
+      !Object.hasOwn(categories, w.platform) ||
+      typeof w.id !== 'string' ||
+      !/^[a-z0-9-]+$/.test(w.id) ||
       !/^[a-z0-9-]+$/.test(w.slug) ||
       w.articleUrl !== categoryUrl(w.platform) + w.slug + '/'
     )

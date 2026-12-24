@@ -59,7 +59,7 @@ async function load() {
 }
 function go(target) {
   if (!doc) return;
-  number = Math.max(1, Math.min(Math.trunc(target) || number, doc.numPages));
+  if (Number.isFinite(target)) number = Math.max(1, Math.min(Math.trunc(target), doc.numPages));
   field.value = number;
   button('prev').disabled = number === 1;
   button('next').disabled = number === doc.numPages;
