@@ -1,0 +1,323 @@
+[
+  {
+    "id": "thm-boiler-ctf",
+    "title": "Boiler CTF",
+    "slug": "boiler-ctf",
+    "platform": "TryHackMe",
+    "difficulty": "Medium",
+    "operatingSystem": "Linux",
+    "description": "FTP and SSH services on a Linux server, with notes on how its web interface fits in.",
+    "tags": [
+      "FTP",
+      "SSH"
+    ],
+    "tools": [
+      "Nmap",
+      "Dirb",
+      "CyberChef"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T22:26:15Z",
+    "readingTime": 45,
+    "pages": 8,
+    "thumbnail": "assets/images/thumbnails/boiler-ctf.webp",
+    "alt": "A copper boiler with a red valve wheel",
+    "pdfPath": "THM/Boiler-THM.pdf",
+    "articleUrl": "/writeup/tryhackme/boiler-ctf/",
+    "featured": true,
+    "thumbnailWidth": 720
+  },
+  {
+    "id": "htb-meow",
+    "title": "Meow",
+    "slug": "meow",
+    "platform": "Hack The Box",
+    "difficulty": "Easy",
+    "operatingSystem": "Linux",
+    "description": "An introduction to Telnet and the Linux command line in the Starting Point series.",
+    "tags": [
+      "Telnet",
+      "Starting Point"
+    ],
+    "tools": [
+      "Nmap"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T22:34:36Z",
+    "readingTime": 20,
+    "pages": 4,
+    "thumbnail": "assets/images/thumbnails/meow.webp",
+    "alt": "A cybernetic cat on a moonlit rooftop",
+    "pdfPath": "HTB/Meow-HTB.pdf",
+    "articleUrl": "/writeup/hackthebox/meow/",
+    "featured": true,
+    "thumbnailWidth": 720
+  },
+  {
+    "id": "thm-goldeneye",
+    "title": "GoldenEye",
+    "slug": "goldeneye",
+    "platform": "TryHackMe",
+    "difficulty": "Medium",
+    "operatingSystem": "Linux",
+    "description": "A look at POP3 mail, image metadata and a Moodle site in a Bond-themed lab.",
+    "tags": [
+      "POP3",
+      "Moodle"
+    ],
+    "tools": [
+      "Nmap",
+      "ExifTool",
+      "CyberChef",
+      "Hydra"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T22:13:25Z",
+    "readingTime": 60,
+    "pages": 22,
+    "thumbnail": "assets/images/thumbnails/goldeneye.webp",
+    "alt": "A rain-soaked camera with a golden iris",
+    "pdfPath": "THM/Goldeneye THM.pdf",
+    "articleUrl": "/writeup/tryhackme/goldeneye/",
+    "featured": true,
+    "thumbnailWidth": 720
+  },
+  {
+    "id": "thm-battery",
+    "title": "Battery",
+    "slug": "battery",
+    "platform": "TryHackMe",
+    "difficulty": null,
+    "operatingSystem": "Linux",
+    "description": "A web application case study about XML data, SQL field lengths and account handling.",
+    "tags": [
+      "PHP",
+      "XML"
+    ],
+    "tools": [
+      "Nmap"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-07-10T09:00:52Z",
+    "readingTime": null,
+    "pages": 12,
+    "thumbnail": "assets/images/thumbnails/battery.webp",
+    "alt": "A glowing green battery in a lab",
+    "pdfPath": "THM/Battery THM.pdf",
+    "articleUrl": "/writeup/tryhackme/battery/",
+    "featured": false,
+    "thumbnailWidth": 623
+  },
+  {
+    "id": "thm-road",
+    "title": "Road",
+    "slug": "road",
+    "platform": "TryHackMe",
+    "difficulty": "Medium",
+    "operatingSystem": "Linux",
+    "description": "How a web application handles user profiles, file uploads and MongoDB records.",
+    "tags": [
+      "MongoDB",
+      "PHP"
+    ],
+    "tools": [
+      "Nmap",
+      "Gobuster",
+      "Burp Suite"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T21:58:29Z",
+    "readingTime": 50,
+    "pages": 22,
+    "thumbnail": "assets/images/thumbnails/road.webp",
+    "alt": "A winding mountain road at dusk",
+    "pdfPath": "THM/Road THM.pdf",
+    "articleUrl": "/writeup/tryhackme/road/",
+    "featured": false,
+    "thumbnailWidth": 623
+  },
+  {
+    "id": "thm-stuxctf",
+    "title": "StuxCTF",
+    "slug": "stuxctf",
+    "platform": "TryHackMe",
+    "difficulty": "Hard",
+    "operatingSystem": "Linux",
+    "description": "Notes on PHP source code, data serialization and the logic behind a web challenge.",
+    "tags": [
+      "PHP",
+      "Serialization"
+    ],
+    "tools": [
+      "Nmap",
+      "Python",
+      "CyberChef"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T22:20:48Z",
+    "readingTime": 90,
+    "pages": 10,
+    "thumbnail": "assets/images/thumbnails/stuxctf.webp",
+    "alt": "Cooling towers silhouetted against a green sky",
+    "pdfPath": "THM/Stuxctf-THM.pdf",
+    "articleUrl": "/writeup/tryhackme/stuxctf/",
+    "featured": false,
+    "thumbnailWidth": 623
+  },
+  {
+    "id": "htb-dancing",
+    "title": "Dancing",
+    "slug": "dancing",
+    "platform": "Hack The Box",
+    "difficulty": "Easy",
+    "operatingSystem": "Windows",
+    "description": "An introduction to how Windows machines share files and folders over SMB.",
+    "tags": [
+      "SMB",
+      "File sharing"
+    ],
+    "tools": [
+      "Nmap"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T23:05:29Z",
+    "readingTime": null,
+    "pages": 5,
+    "thumbnail": "assets/images/thumbnails/dancing.webp",
+    "alt": "A dancer surrounded by turquoise light trails",
+    "pdfPath": "HTB/Dancing-HTB.pdf",
+    "articleUrl": "/writeup/hackthebox/dancing/",
+    "featured": false,
+    "thumbnailWidth": 623
+  },
+  {
+    "id": "htb-explosion",
+    "title": "Explosion",
+    "slug": "explosion",
+    "platform": "Hack The Box",
+    "difficulty": "Easy",
+    "operatingSystem": "Windows",
+    "description": "A comparison of graphical remote desktops and text-based remote sessions on Windows.",
+    "tags": [
+      "RDP",
+      "Remote desktop"
+    ],
+    "tools": [
+      "Nmap",
+      "xfreerdp"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T23:17:15Z",
+    "readingTime": null,
+    "pages": 2,
+    "thumbnail": "assets/images/thumbnails/explosion.webp",
+    "alt": "A bright orange fireball over dark hills",
+    "pdfPath": "HTB/Explosion-HTB.pdf",
+    "articleUrl": "/writeup/hackthebox/explosion/",
+    "featured": false,
+    "thumbnailWidth": 623
+  },
+  {
+    "id": "htb-fawn",
+    "title": "Fawn",
+    "slug": "fawn",
+    "platform": "Hack The Box",
+    "difficulty": "Easy",
+    "operatingSystem": "Linux",
+    "description": "A short guide to the FTP protocol and how a client exchanges files with a server.",
+    "tags": [
+      "FTP",
+      "File transfer"
+    ],
+    "tools": [
+      "Nmap",
+      "FTP"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T22:59:40Z",
+    "readingTime": null,
+    "pages": 5,
+    "thumbnail": "assets/images/thumbnails/fawn.webp",
+    "alt": "A spotted fawn in sunlit woodland",
+    "pdfPath": "HTB/Fawn-HTB.pdf",
+    "articleUrl": "/writeup/hackthebox/fawn/",
+    "featured": false,
+    "thumbnailWidth": 623
+  },
+  {
+    "id": "htb-preignition",
+    "title": "Preignition",
+    "slug": "preignition",
+    "platform": "Hack The Box",
+    "difficulty": "Easy",
+    "operatingSystem": "Linux",
+    "description": "A web server walkthrough covering site directories and the role of a PHP admin page.",
+    "tags": [
+      "PHP",
+      "Web"
+    ],
+    "tools": [
+      "Nmap",
+      "Gobuster"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T23:20:59Z",
+    "readingTime": null,
+    "pages": 4,
+    "thumbnail": "assets/images/thumbnails/preignition.webp",
+    "alt": "An engine spark plug lit by a purple arc",
+    "pdfPath": "HTB/Preignition-HTB.pdf",
+    "articleUrl": "/writeup/hackthebox/preignition/",
+    "featured": false,
+    "thumbnailWidth": 623
+  },
+  {
+    "id": "htb-redeemer",
+    "title": "Redeemer",
+    "slug": "redeemer",
+    "platform": "Hack The Box",
+    "difficulty": "Easy",
+    "operatingSystem": null,
+    "description": "An introduction to Redis, its command-line interface and the key-value data model.",
+    "tags": [
+      "Redis",
+      "Databases"
+    ],
+    "tools": [
+      "Nmap",
+      "Redis"
+    ],
+    "author": "Dharmendra Kumar",
+    "publishedDate": null,
+    "updatedDate": null,
+    "addedAt": "2026-06-15T23:11:10Z",
+    "readingTime": null,
+    "pages": 5,
+    "thumbnail": "assets/images/thumbnails/redeemer.webp",
+    "alt": "Christ the Redeemer above the clouds at sunset",
+    "pdfPath": "HTB/Redeemer-HTB.pdf",
+    "articleUrl": "/writeup/hackthebox/redeemer/",
+    "featured": false,
+    "thumbnailWidth": 623
+  }
+]

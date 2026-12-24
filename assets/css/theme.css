@@ -1,0 +1,72 @@
+@font-face {
+  font-family: Inter;
+  src: url(../fonts/inter.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bg: #040c16;
+  --panel: #091523;
+  --raised: #102132;
+  --border: #2a4157;
+  --line: #3d5971;
+  --text: #f5f8fc;
+  --secondary: #d2deeb;
+  --muted: #a4b7ca;
+  --accent: #34d5ff;
+  --blue: #19baff;
+  --on-blue: #001422;
+  --easy: #69de81;
+  --medium: #ffc052;
+  --hard: #ff777f;
+  --insane: #cf9aff;
+  --htb: #a1e929;
+  --thm: #ff6169;
+  --shadow: 0 10px 32px #0004;
+  --bar: 70px;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7fafc;
+  --panel: white;
+  --raised: #eaf2fa;
+  --border: #c4d4e4;
+  --line: #859cb2;
+  --text: #0d2036;
+  --secondary: #263d54;
+  --muted: #475e76;
+  --accent: #00678a;
+  --blue: #006f9f;
+  --on-blue: white;
+  --easy: #116b34;
+  --medium: #855000;
+  --hard: #b52134;
+  --insane: #7540ac;
+  --htb: #487700;
+  --thm: #d5162c;
+  --shadow: 0 10px 32px #14263a12;
+}
+.Easy {
+  --level: var(--easy);
+}
+.Medium {
+  --level: var(--medium);
+}
+.Hard {
+  --level: var(--hard);
+}
+.Insane {
+  --level: var(--insane);
+}
+#theme svg + svg,
+[data-theme='light'] #theme svg:first-child {
+  display: none;
+}
+[data-theme='light'] #theme svg + svg {
+  display: block;
+}
+[data-theme='light'] .shield {
+  filter: invert(1) hue-rotate(180deg) saturate(1.35);
+  mix-blend-mode: multiply;
+}

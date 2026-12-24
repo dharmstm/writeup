@@ -1,90 +1,65 @@
-# 🛡️HTB & THM Writeups & Walkthroughs
+# dharmstm · Cybersecurity Writeups
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Dharmendra%20Kumar-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/dharmstm/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-dharmstm.github.io-181717?style=flat&logo=github)](https://dharmstm.github.io/portfolio/)
-[![Blog-site](https://img.shields.io/badge/Blog-site-success?style=flat)](https://dharmstm.github.io/writeup/)
-[![CVE](https://img.shields.io/badge/CVEs-2x%20Published-red?style=flat)]()
+[Website](https://dharmstm.github.io/writeup/) · [Portfolio](https://dharmstm.github.io/portfolio/) · [Security research](https://dharmstm.github.io/portfolio/#blog) · [LinkedIn](https://www.linkedin.com/in/dharmstm/) · [RSS](./feed.xml)
 
-## 👋 About Me
-💬 **Hello Members,**
+Dharmendra Kumar (dharmstm) is an eJPT v2 Certified Penetration Tester & Security Researcher. He completed a six-month hands-on VAPT internship at Terra System Labs Pvt. Ltd. His research credits include 18 **assigned** CVE IDs across three software vendors and four Hall of Fame recognitions. Assigned IDs are not a count of published records.
 
-Hi, I’m **Dharmendra Kumar (dharmstm)**, an **eJPT v2 Certified Cybersecurity Enthusiast, Junior Penetration Tester, and Ethical Hacker** with a strong focus on **Web Application Security** and **Vulnerability Assessment & Penetration Testing (VAPT)**.
+- Selected credits: CVE-2026-30502 and CVE-2026-30503 (OpenKM); NASA, Ulta Beauty and Dreamscape Hall of Fame.
+- Additional training: NPTEL Cybersecurity and Privacy; CNPen, CNSP and CAP mock exams.
+- Other projects: ThreatMatrix and SurfaceHunter. See the [portfolio projects](https://dharmstm.github.io/portfolio/#projects).
+- Practice: TryHackMe, Hack The Box and PortSwigger Academy. These notes are for education and authorized labs only.
 
-I actively enhance my skills through real-world security testing, vulnerability research, bug bounty programs, and Capture The Flag (CTF) challenges. My hands-on experience includes working with **Burp Suite, Nmap, Metasploit, Wireshark, OWASP Top 10**, as well as **Python and C** for automation and security research.
+## Library
 
-### CVE Credits
+[TryHackMe](./tryhackme/) · [Hack The Box](./hackthebox/) · [Original THM files](./THM/) · [Original HTB files](./HTB/)
 
-* CVE-2026-30502
-* CVE-2026-30503
+The site is static HTML, CSS and browser JavaScript. Every article has its own directory, canonical URL, preview metadata and direct PDF links. The optional reader loads a local PDF.js worker only on an article near the viewport. No external viewer, API, build service, tracking or runtime Node server is required.
 
-### Security Recognition
+**Keyboard:** Ctrl/Cmd+K focuses the library search. In the reader use left/right for pages, +/− for zoom and Ctrl/Cmd+F to search the document. Escape closes search, fullscreen or the reader. Text search reads the PDF text layer, not text inside screenshots. Use the original PDF for complete document printing. The article print stylesheet shows the current page.
 
-* NASA Vulnerability Disclosure Program – Hall of Fame
-* Ulta Beauty Security Program – Hall of Fame
-* Dreamscape Security Program – Hall of Fame
+Bookmarks, up to 12 recently opened articles, last page per document and theme are local to this browser and origin. Copy link shares a clean article URL. Filter URLs share the search, platform, difficulty, OS, order and view; a saved/recent filter uses the recipient’s own local history.
 
-These recognitions reflect my commitment to responsible vulnerability disclosure and helping organizations strengthen their security posture.
+## Build and preview
 
-I am passionate about **ethical hacking, penetration testing, vulnerability research, and bug bounty hunting**. To continuously improve my practical skills, I actively participate in platforms such as Hack The Box and TryHackMe.
+Generated files are checked into the site tree. Do not hand-edit generated HTML, sitemap or RSS. Use Node.js 22 or later for the build scripts; they use only built-in modules and do not require npm install.
 
-I enjoy solving complex security challenges, learning emerging technologies, and collaborating with the cybersecurity community. Looking forward to connecting with fellow professionals and contributing to a safer digital world. 🔐
+```sh
+node scripts/generate-pages.js
+node scripts/validate-links.js
+```
 
-🏆 **3× Hall of Fame** — NASA VDP, Ulta Beauty, Dreamscape Networks  
-🔐 **2 Published CVEs** — CVE-2026-30502 & CVE-2026-30503 (XSS in OpenKM v6.3.12)  
-🎯 Active CTF player on **Hack The Box (HTB)**, **TryHackMe (THM)** & **PortSwigger Academy**
+The first command builds the homepage, platform archives, articles, branded 404, sitemap and RSS. To regenerate only the two XML files, use `node scripts/generate-sitemap.js`. The validator checks inventory, path casing, internal URLs and fragments, metadata and feed membership. See [local test results](./docs/QA.md).
 
----
+Serve this folder at **/writeup/**, not the domain root or a file URL. With XAMPP Apache running, open [localhost/writeup/](http://localhost/writeup/). In another environment, serve the parent directory containing the folder named `writeup`. Modules, workers, same-origin PDF requests and root-relative links require HTTP(S). GitHub Pages should publish the generated tree at the project root, preserving capitalization and the original directories.
 
-## 📖 Repository Purpose
-This repository contains **detailed, fully step-by-step writeups and walkthroughs** for **TryHackMe (THM)** and **Hack The Box (HTB)** rooms/machines — covering everything from initial reconnaissance to privilege escalation and capturing the root flag, with clear explanations and real commands.
+## Adding a writeup
 
-If you're learning **Ethical Hacking**, preparing for **OSCP/eJPT**, or sharpening your **CTF skills**, these writeups serve as a practical, hands-on roadmap.
+1. Put the original PDF in [THM](./THM/) or [HTB](./HTB/). Do not rename existing PDFs: direct links are permanent. The inventory check scans both trees recursively and stops the build on omitted or duplicated files.
+2. Put original or licensed artwork in [thumbnails](./assets/images/thumbnails/). Prefer a wide WebP around 2.3:1. Optionally add a 480 px wide variant ending in `-small.webp` and set `thumbnailWidth` to the full-size width.
+3. Copy a record in [writeups.json](./data/writeups.json). Give it a unique safe ID, title, lower-case hyphenated slug, platform (`TryHackMe` or `Hack The Box`), accurate description, author, tags and tools, descriptive artwork alt text, thumbnail path, page count and featured flag. Use the **raw** case-sensitive PDF path with spaces, e.g. `THM/Goldeneye THM.pdf`. The generator encodes each path component. The corresponding articleUrl must be `/writeup/tryhackme/<slug>/` or `/writeup/hackthebox/<slug>/`.
+4. Record `addedAt` as an ISO UTC timestamp of addition to this collection. Use null for unknown publication/update dates, reading time in minutes, difficulty or operating system. Keep the four filter groups Easy, Medium, Hard and Insane; beginner “Very Easy” entries are grouped under Easy. An unknown OS is not a claim of a particular operating system. Featured records come first, in JSON order. Sorts based on time put missing estimates last.
+5. Run both commands above. Check the new article at its permanent URL, including search, the first and last PDF pages, the original download and mobile layout. Keep generated pages, assets, data, scripts, sitemap and feed together. No push or publication is part of the build.
 
----
+### Data provenance
 
-## 🟢 TryHackMe (THM) Writeups
-| Room | Topics Covered |
-|------|-----------------|
-| 🔥 Boiler CTF | Service Enumeration, Anonymous FTP Access, Command Injection, SSH Access, Linux Privilege Escalation |
-| 🔥 StuxCTF | Nmap Recon, Web App Analysis, Source Code Review, Cryptography, File Inclusion, Insecure Deserialization, Privilege Escalation |
-| 🔥 GoldenEye | Web Enumeration, Source Code Analysis, POP3 Enumeration, Hydra Password Auditing, ExifTool Metadata Analysis, CyberChef, Reverse Shell, Privilege Escalation |
+Addition times follow the PDF upload commits in the [public repository history](https://github.com/dharmstm/writeup/commits/main/), not PDF creation or lab completion dates. The five original cards supplied their existing time estimates and group labels. Other metadata comes from the documents and library classifications. Unverified original publication and revision dates are omitted from visible pages, structured data, RSS dates and sitemap lastmod. No published CVE total is asserted.
 
-## 🔴 Hack The Box (HTB) Writeups
-- Easy / Medium machines (Active Directory, Web Exploitation, Privilege Escalation)
-- *More writeups coming soon — stay tuned!*
+## Search engines and hosting
 
----
+[Project robots.txt](./robots.txt) accompanies the sitemap, but crawlers consult **https://dharmstm.github.io/robots.txt**. In the separate origin site, merge these rules into its existing configuration, preserving other directives. Add the Allow line to the applicable user-agent group rather than replacing an existing file. If no file exists, the complete minimum is:
 
-## 🧰 Tools & Tech Stack
-`Nmap` `Burp Suite` `Metasploit` `Hydra` `Gobuster` `Wireshark` `CyberChef` `ExifTool` `Python` `C` `Kali Linux`
+```text
+User-agent: *
+Allow: /writeup/
 
----
+Sitemap: https://dharmstm.github.io/writeup/sitemap.xml
+```
 
-## 🚀 My Security Tools
-- **ThreatMatrix** — CVSS v3.1 Calculator & Vulnerability Reporting Dashboard
-- **SurfaceHunter** — OSINT & Recon Automation Platform (250+ Google Dorks, OWASP Top-25 parameter scanner)
+After publishing with authorization, verify that [sitemap.xml](https://dharmstm.github.io/writeup/sitemap.xml) returns the generated XML and submit that URL to the verified property in Google Search Console. The origin repository was not changed. A local Apache server does not automatically route missing URLs to GitHub Pages’ [404.html](./404.html).
 
----
+## Implementation and credits
 
-## 🎓 Certifications & Recognition
-- eLearnSecurity Junior Penetration Tester (eJPT v2)
-- NPTEL — Cybersecurity and Privacy
-- CNPen, CNSP, CAP (SecOps Group Mock Exams)
-- NASA, Ulta Beauty & Dreamscape — Bugcrowd Hall of Fame
-
----
-
-## 🌐 Connect With Me
-- 🔗 Portfolio: [dharmstm.github.io/portfolio](https://dharmstm.github.io/portfolio/)
-- 💼 LinkedIn: [linkedin.com/in/dharmstm](https://www.linkedin.com/in/dharmstm/)
-
----
-
-## ⭐ Support This Repo
-If you find these writeups helpful, please **Star ⭐** this repository and **Follow** for future updates!
-
----
-
-<!--
-SEO Keywords: TryHackMe writeup, Hack The Box writeup, THM walkthrough, HTB walkthrough, ethical hacking writeups, penetration testing notes, eJPT writeup, CTF solutions, Linux privilege escalation guide, OSCP preparation writeups, bug bounty learning resources, dharmstm, dharmendrastm, dharmendracyberhack, Dharmendra Kumar cybersecurity
--->
+- [Generator](./scripts/generate-pages.js), [layout and metadata](./scripts/layout.js), [shared paths and inventory](./scripts/site.js), [reader markup](./scripts/reader.js), [index feeds](./scripts/generate-sitemap.js) and [validator](./scripts/validate-links.js).
+- [Styles](./assets/css/) and [browser modules](./assets/js/) are local. The build joins theme, main, components and responsive styles into a single generated site.css. Edit the sources and rebuild; reader.css loads only on articles. [Inter](./assets/fonts/LICENSE.txt) and [Lucide](./assets/icons/LICENSE.txt) are hosted locally.
+- [PDF.js 4.10.38](./assets/vendor/pdfjs/LICENSE) from pdfjs-dist. The matching build and worker modules use .js filenames to avoid .mjs MIME issues on static servers. Keep the pair in sync, along with standard fonts and their license files, on updates.
+- The author-supplied 160×160 portrait is preserved as a lossless [logo](./assets/images/branding/logo.webp). Larger app icons are resampled from this original. [Illustration provenance and prompts](./docs/artwork.md).

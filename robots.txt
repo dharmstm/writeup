@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /writeup/
+
+Sitemap: https://dharmstm.github.io/writeup/sitemap.xml

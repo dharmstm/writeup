@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>dharmstm | Cybersecurity Writeups</title>
+  <link>https://dharmstm.github.io/writeup/</link>
+  <description>TryHackMe and Hack The Box notes by Dharmendra Kumar.</description>
+  <language>en</language>
+  <atom:link href="https://dharmstm.github.io/writeup/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Battery — TryHackMe</title>
+    <link>https://dharmstm.github.io/writeup/tryhackme/battery/</link>
+    <guid>https://dharmstm.github.io/writeup/tryhackme/battery/</guid>
+    <description>A web application case study about XML data, SQL field lengths and account handling.</description>
+  </item>
+  <item>
+    <title>Preignition — Hack The Box</title>
+    <link>https://dharmstm.github.io/writeup/hackthebox/preignition/</link>
+    <guid>https://dharmstm.github.io/writeup/hackthebox/preignition/</guid>
+    <description>A web server walkthrough covering site directories and the role of a PHP admin page.</description>
+  </item>
+  <item>
+    <title>Explosion — Hack The Box</title>
+    <link>https://dharmstm.github.io/writeup/hackthebox/explosion/</link>
+    <guid>https://dharmstm.github.io/writeup/hackthebox/explosion/</guid>
+    <description>A comparison of graphical remote desktops and text-based remote sessions on Windows.</description>
+  </item>
+  <item>
+    <title>Redeemer — Hack The Box</title>
+    <link>https://dharmstm.github.io/writeup/hackthebox/redeemer/</link>
+    <guid>https://dharmstm.github.io/writeup/hackthebox/redeemer/</guid>
+    <description>An introduction to Redis, its command-line interface and the key-value data model.</description>
+  </item>
+  <item>
+    <title>Dancing — Hack The Box</title>
+    <link>https://dharmstm.github.io/writeup/hackthebox/dancing/</link>
+    <guid>https://dharmstm.github.io/writeup/hackthebox/dancing/</guid>
+    <description>An introduction to how Windows machines share files and folders over SMB.</description>
+  </item>
+  <item>
+    <title>Fawn — Hack The Box</title>
+    <link>https://dharmstm.github.io/writeup/hackthebox/fawn/</link>
+    <guid>https://dharmstm.github.io/writeup/hackthebox/fawn/</guid>
+    <description>A short guide to the FTP protocol and how a client exchanges files with a server.</description>
+  </item>
+  <item>
+    <title>Meow — Hack The Box</title>
+    <link>https://dharmstm.github.io/writeup/hackthebox/meow/</link>
+    <guid>https://dharmstm.github.io/writeup/hackthebox/meow/</guid>
+    <description>An introduction to Telnet and the Linux command line in the Starting Point series.</description>
+  </item>
+  <item>
+    <title>Boiler CTF — TryHackMe</title>
+    <link>https://dharmstm.github.io/writeup/tryhackme/boiler-ctf/</link>
+    <guid>https://dharmstm.github.io/writeup/tryhackme/boiler-ctf/</guid>
+    <description>FTP and SSH services on a Linux server, with notes on how its web interface fits in.</description>
+  </item>
+  <item>
+    <title>StuxCTF — TryHackMe</title>
+    <link>https://dharmstm.github.io/writeup/tryhackme/stuxctf/</link>
+    <guid>https://dharmstm.github.io/writeup/tryhackme/stuxctf/</guid>
+    <description>Notes on PHP source code, data serialization and the logic behind a web challenge.</description>
+  </item>
+  <item>
+    <title>GoldenEye — TryHackMe</title>
+    <link>https://dharmstm.github.io/writeup/tryhackme/goldeneye/</link>
+    <guid>https://dharmstm.github.io/writeup/tryhackme/goldeneye/</guid>
+    <description>A look at POP3 mail, image metadata and a Moodle site in a Bond-themed lab.</description>
+  </item>
+  <item>
+    <title>Road — TryHackMe</title>
+    <link>https://dharmstm.github.io/writeup/tryhackme/road/</link>
+    <guid>https://dharmstm.github.io/writeup/tryhackme/road/</guid>
+    <description>How a web application handles user profiles, file uploads and MongoDB records.</description>
+  </item>
+</channel>
+</rss>
