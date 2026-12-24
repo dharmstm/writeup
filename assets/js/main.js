@@ -30,6 +30,7 @@ function save(key, value) {
   }
 }
 
+const projects = $('.projects');
 function toggleMenu(open) {
   navigation.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', open);
@@ -41,13 +42,22 @@ menu.onclick = () => {
   if (open) navigation.querySelector('a').focus();
 };
 document.addEventListener('click', (e) => {
+  if (!projects.contains(e.target) || e.target.closest('.project-link')) projects.open = false;
   if (!menu.contains(e.target)) toggleMenu(false);
 });
 document.addEventListener('focusin', (e) => {
+  if (!projects.contains(e.target)) projects.open = false;
   if (!e.target.closest('.site-header')) toggleMenu(false);
 });
-matchMedia('(min-width: 1051px)').addEventListener('change', () => toggleMenu(false));
+matchMedia('(min-width: 1051px)').addEventListener('change', () => {
+  projects.open = false;
+  toggleMenu(false);
+});
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && projects.open) {
+    projects.open = false;
+    projects.querySelector('summary').focus();
+  }
   if (e.key === 'Escape' && navigation.classList.contains('open')) {
     toggleMenu(false);
     menu.focus();
@@ -61,16 +71,7 @@ document.addEventListener('keydown', (e) => {
 if ($('#hero')) {
   const links = [...navigation.querySelectorAll('a')];
   const highlight = () => {
-    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 5;
-    const section =
-      (bottom && location.hash !== '#about') ||
-      (location.hash === '#contact' && $('#contact').getBoundingClientRect().top < innerHeight / 2)
-        ? '#contact'
-        : $('#about').getBoundingClientRect().top < innerHeight / 2
-          ? '#about'
-          : $('#writeups').getBoundingClientRect().top < 120
-            ? '#writeups'
-            : '';
+    const section = $('#writeups').getBoundingClientRect().top < 120 ? '#writeups' : '';
     for (const link of links) {
       if (link.hash === section && link.pathname === '/writeup/')
         link.setAttribute('aria-current', 'location');
@@ -83,6 +84,19 @@ if ($('#hero')) {
 }
 
 $('#year').textContent = new Date().getFullYear();
+try {
+  const key = 'dharmstm:writeup:visits';
+  let visits = Number(localStorage.getItem(key));
+  if (!Number.isSafeInteger(visits) || visits < 1) visits = 0;
+  if (!visits || !sessionStorage.getItem(key)) {
+    localStorage.setItem(key, String(++visits));
+    sessionStorage.setItem(key, '1');
+  }
+  $('#visits').textContent = 'Visits in this browser: ' + visits;
+  $('#visits').hidden = false;
+} catch {
+  // Leave the counter hidden when browser storage is unavailable.
+}
 const theme = $('#theme');
 function labelTheme() {
   const light = document.documentElement.dataset.theme === 'light';
@@ -174,4 +188,9 @@ document.addEventListener('click', async (e) => {
       if (error.name !== 'AbortError') copy(url);
     }
   }
+});
+
+const footerDetails = $('.site-footer details');
+footerDetails.addEventListener('toggle', () => {
+  if (footerDetails.open) footerDetails.scrollIntoView({ block: 'nearest' });
 });

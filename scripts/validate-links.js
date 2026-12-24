@@ -10,7 +10,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const directory = new Map();
 function check(value, from = site) {
   const url = new URL(value.replaceAll('&amp;', '&'), from);
-  if (url.origin !== origin || url.pathname.startsWith('/portfolio/')) return;
+  if (url.origin !== origin || ['/portfolio/', '/SurfaceHunter/', '/Threat-Matrix/'].includes(url.pathname)) return;
   assert(url.pathname.startsWith(base), 'Wrong base: ' + value);
   let file = decodeURIComponent(url.pathname.slice(base.length));
   if (url.pathname.endsWith('/')) file += 'index.html';

@@ -26,6 +26,9 @@
   }
 }
 @media (max-width: 1050px) {
+  .projects {
+    display: none;
+  }
   :root {
     --bar: 64px;
   }
@@ -122,17 +125,6 @@
   .levels span {
     gap: 5px;
   }
-  .profile {
-    grid-template-columns: auto 1fr;
-    gap: 20px;
-  }
-  #contact {
-    grid-column: 2;
-    padding: 0;
-  }
-  #contact a {
-    display: inline-flex;
-  }
   .hero .btn {
     padding-inline: 13px;
     font-size: 0.86rem;
@@ -149,10 +141,6 @@
   }
   .hero p {
     max-width: 48vw;
-  }
-  .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    gap: 18px;
   }
   .overview {
     grid-template-columns: 1fr 0.8fr;
@@ -173,10 +161,6 @@
   }
   .nav-actions {
     gap: 0;
-  }
-  .portfolio,
-  .nav-github {
-    display: none;
   }
   .library-bar {
     flex-wrap: wrap;
@@ -204,8 +188,12 @@
     margin-left: auto;
   }
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    grid-template-columns: 1fr 1.4fr;
+    padding-right: 0;
+  }
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+    padding-right: 42px;
   }
   .overview {
     display: flex;
@@ -284,19 +272,6 @@
   .list .card-actions {
     margin: 0;
   }
-  .profile {
-    display: block;
-    margin: 36px auto;
-    padding-top: 32px;
-  }
-  .profile .avatar {
-    width: 90px;
-    height: auto;
-    margin-bottom: 18px;
-  }
-  #contact {
-    margin-top: 22px;
-  }
   .stats > div {
     flex-direction: column;
     font-size: 0.8rem;
@@ -341,24 +316,6 @@
     height: 40px;
     width: 40px;
   }
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .footer-grid > div:first-child {
-    grid-column: 1/-1;
-  }
-  .footer-grid > div:last-child {
-    grid-column: 1/-1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 18px;
-  }
-  .footer-grid h2 {
-    width: 100%;
-  }
-  .legal {
-    font-size: 0.8rem;
-  }
   .crumbs {
     gap: 6px;
     font-size: 0.85rem;
@@ -372,11 +329,7 @@
     justify-content: center;
   }
   .brand {
-    font-size: 1.22rem;
     gap: 8px;
-  }
-  .brand small {
-    font-size: 0.61rem;
   }
   .brand img {
     width: 38px;
@@ -384,6 +337,9 @@
   }
 }
 @media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
   .filters {
     grid-template-columns: 1.07fr 0.95fr 1.2fr;
     gap: 7px;
@@ -497,8 +453,7 @@
   #reader progress {
     display: none;
   }
-  .card,
-  .profile {
+  .card {
     break-inside: avoid;
   }
   .overview {

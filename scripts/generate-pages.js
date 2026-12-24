@@ -12,14 +12,14 @@ const {
   write,
   inventory,
 } = require('./site');
-const { page, icon, photo, portfolio, about, socials } = require('./layout');
+const { page, icon, photo, portfolio, socials } = require('./layout');
 const reader = require('./reader');
 const generateSitemap = require('./generate-sitemap');
 const levels = ['Easy', 'Medium', 'Hard', 'Insane'];
 const hero = `<section class="hero" id="hero">
-  <div class="intro"><div class="kicker">// Dharmendra Kumar</div>
-    <h1>Cybersecurity Writeups <span>&amp; Walkthroughs</span></h1>
-    <p>Practical lab notes from TryHackMe and Hack The Box.</p>
+  <div class="intro">
+    <h1>Inside the <span>Lab</span></h1>
+    <p>How I solved challenges on TryHackMe and Hack The Box.</p>
     <div class="actions"><a class="btn primary" href="#writeups">Explore Writeups ${icon('arrow-down')}</a>
     <a class="btn" href="${portfolio}">View Portfolio ${icon('arrow-up-right')}</a>${socials}</div>
   </div>
@@ -178,7 +178,7 @@ write(
       'Explore cybersecurity writeups, Hack The Box and TryHackMe walkthroughs, and practical security learning notes by Dharmendra Kumar (dharmstm).',
     active: 'Home',
     list: items,
-    content: hero + stats(items) + library(items) + about,
+    content: hero + stats(items) + library(items),
   }),
 );
 for (const platform of Object.keys(categories)) {

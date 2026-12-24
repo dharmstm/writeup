@@ -1,3 +1,13 @@
+const { readFileSync } = require('node:fs');
+const { createHash } = require('node:crypto');
+const versions = new Map();
+function asset(file) {
+  if (!versions.has(file)) {
+    const bytes = readFileSync(require('node:path').join(__dirname, '..', file));
+    versions.set(file, createHash('sha256').update(bytes).digest('hex').slice(0, 12));
+  }
+  return base + file + '?v=' + versions.get(file);
+}
 const { base, origin, esc, categories, categoryUrl } = require('./site');
 const portfolio = origin + '/portfolio/';
 const github = 'https://github.com/dharmstm';
@@ -9,7 +19,7 @@ const icon = (name) =>
   `<svg class="icon" aria-hidden="true" width="20" height="20"><use href="${base}assets/icons/icons.svg#${name}"></use></svg>`;
 const photo = (size, alt = '') =>
   `<img class="avatar" src="${size <= 44 ? logo.replace('logo.webp', 'logo-88.webp') : logo}" width="${size}" height="${size}" alt="${alt}"${size === 116 ? ' loading="lazy"' : ''}>`;
-const brand = `<a class="brand" href="${base}">${photo(42)}<span>dharmstm<small>Cybersecurity Writeups</small></span></a>`;
+const brand = `<a class="brand" href="${base}">${photo(42)}<span>Cybersecurity Writeups</span></a>`;
 const social = [
   [github, 'GitHub', 'github'],
   [linkedin, 'LinkedIn', 'linkedin'],
@@ -21,54 +31,62 @@ const links = [
   [base, 'Home'],
   [base + '#writeups', 'Writeups'],
   ...platforms,
-  [base + '#about', 'About'],
-  [base + '#contact', 'Contact'],
 ];
 const search = base + '?search=1#writeups';
+const projectLinks = [
+  [origin + '/SurfaceHunter/', 'SurfaceHunter'],
+  [origin + '/Threat-Matrix/', 'ThreatMatrix'],
+  [portfolio, 'Portfolio'],
+];
+function projectButtons(classes) {
+  return projectLinks.map(([url, label]) =>
+    `<a class="${classes}" href="${url}">${label}${classes === 'mobile-link' ? ' ' + icon('arrow-up-right') : ''}</a>`
+  ).join('');
+}
 function header(active) {
   return `<a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap nav-row">${brand}
   <nav id="navigation" aria-label="Main">${links.map(([url, label]) => `<a href="${url}"${active === label ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
-    <a class="mobile-link" href="${github}">GitHub ${icon('github')}</a><a class="mobile-link" href="${portfolio}">Portfolio ${icon('arrow-up-right')}</a>
+    ${projectButtons('mobile-link')}
   </nav>
   <div class="nav-actions">
     <a class="tool" data-search href="${search}" aria-label="Search writeups" title="Search (Ctrl or Cmd + K)">${icon('search')}</a>
     <button class="tool" id="theme" aria-label="Switch theme" title="Switch theme">${icon('sun')}${icon('moon')}</button>
-    <a class="tool nav-github" href="${github}" aria-label="GitHub" title="GitHub">${icon('github')}</a>
-    <a class="btn portfolio" href="${portfolio}">Portfolio ${icon('arrow-up-right')}</a>
+    <details class="projects">
+      <summary class="btn">Explore ${icon('chevron-down')}</summary>
+      <div>${projectButtons('project-link')}</div>
+    </details>
     <button class="tool" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navigation">${icon('menu')}${icon('x')}</button>
   </div>
 </div></header>`;
 }
-function column(title, list) {
-  return `<div><h2>${title}</h2>${list.map(([href, label]) => `<a href="${href}"${href === search ? ' data-search' : ''}>${label}</a>`).join('')}</div>`;
-}
 const footer = `<footer class="site-footer"><div class="wrap">
-  <div class="footer-grid"><div>${brand}<p>Practical lab notes by Dharmendra Kumar, eJPT v2 certified penetration tester and security researcher.</p>${socials}</div>
-  ${column('Quick links', [links[0], [base + '#writeups', 'All writeups'], ...links.slice(-2), [portfolio, 'Portfolio']])}
-  ${column('Platforms', [...platforms, [github + '/writeup', 'GitHub repository']])}
-  ${column('Resources', [
-    [search, 'Search'],
-    [base + '?saved=1#writeups', 'Bookmarks'],
-    [base + 'sitemap.xml', 'Sitemap'],
-    [base + 'feed.xml', 'RSS feed'],
-    ['#top', 'Back to top ↑'],
-  ])}</div>
-  <div class="legal"><span>© <span id="year">${new Date().getFullYear()}</span> Dharmendra Kumar. All rights reserved.</span><span>For education only. Test only systems you have permission to use.</span></div>
+  <details>
+    <summary class="footer-toggle"><span>&copy; <span id="year">${new Date().getFullYear()}</span> Cybersecurity Writeups</span> ${icon('chevron-down')}</summary>
+  <div class="footer-grid">
+    <div>${brand}
+      <p>Explore lab notes and solutions for TryHackMe and Hack The Box challenges.</p>
+      <p id="visits" hidden></p>
+    </div>
+    <nav aria-label="Quick links"><h2>Quick links</h2>
+      <a href="${portfolio}">Portfolio Website</a>
+      <a href="${base}#writeups">All writeups</a>
+      <a href="${base}?saved=1#writeups">Bookmarks</a>
+      <a href="${github}/writeup">GitHub repository</a>
+      <a href="${base}feed.xml">RSS feed</a>
+    </nav>
+    <div><h2>Connect with me</h2>
+      <a href="${portfolio}">Dharmendra Kumar</a><br>
+      Cybersecurity Researcher &amp; Developer<br>
+      <a href="${github}">@dharmstm</a>
+      ${socials}
+    </div>
+    <a class="tool back-top" href="#top" title="Back to top" aria-label="Back to top">${icon('arrow-up')}</a>
+  </div>
+  </details>
+  <a class="developer-credit" href="${portfolio}">Developed by Dharmendra Kumar</a>
 </div></footer>
 <div id="notice" role="status"></div>`;
-const about = `<section id="about" class="profile">
-  ${photo(116, 'Dharmendra Kumar')}
-  <div><div class="kicker">// About the author</div><h2>Dharmendra Kumar</h2>
-  <strong>eJPT v2 Certified Penetration Tester &amp; Security Researcher</strong>
-  <p>I document what I learn in cybersecurity labs. I completed a six-month VAPT internship at Terra System Labs Pvt. Ltd. My research has earned 18 assigned CVE IDs across three software vendors and four Hall of Fame recognitions.</p>
-  <details id="skills"><summary>Skills and research credits</summary>
-    <p>Web application security, Linux, Python and C. My toolkit includes Burp Suite, Nmap, Wireshark, Metasploit, Gobuster, Hydra, CyberChef and ExifTool.</p>
-    <p>Research credits include CVE-2026-30502 and CVE-2026-30503 in OpenKM. Hall of Fame recognitions include NASA, Ulta Beauty and Dreamscape.</p>
-  </details>
-  <div class="research"><a href="${portfolio}#blog">Security research ${icon('arrow-up-right')}</a><a href="${portfolio}">Portfolio ${icon('arrow-up-right')}</a></div></div>
-  <div id="contact"><h2>Contact</h2>${social.map(([url, label, id]) => `<a href="${url}">${icon(id)}${label}</a>`).join('')}</div>
-</section>`;
 const person = {
   '@type': 'Person',
   '@id': origin + base + '#author',
@@ -164,10 +182,10 @@ function page({ path, title, description, active, content, crumbs, list, item, e
   ${path === base ? `<link rel="preload" as="image" href="${base}assets/images/shield-640.webp" media="(max-width:680px)" fetchpriority="high">` : ''}
   <link rel="preload" href="${base}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <script src="${base}assets/js/theme.js"></script>
-  ${styles.map((name) => `<link rel="stylesheet" href="${base}assets/css/${name}.css">`).join('\n  ')}
+  ${styles.map((name) => `<link rel="stylesheet" href="${asset('assets/css/' + name + '.css')}">`).join('\n  ')}
   ${error ? '' : `<script type="application/ld+json">${schema(url, title, description, list, crumbs, item)}</script>`}
   <link rel="modulepreload" href="${base}assets/js/library.js">
-  <script type="module" src="${base}assets/js/main.js"></script>
+  <script type="module" src="${asset('assets/js/main.js')}"></script>
   ${item ? `<script type="module" src="${base}assets/js/pdf-reader.js"></script>` : ''}
 </head>
 <body${item ? ` data-article="${item.id}"` : ''}>
@@ -180,4 +198,4 @@ ${footer}
 </body>
 </html>`;
 }
-module.exports = { icon, page, about, photo, portfolio, socials };
+module.exports = { icon, page, photo, portfolio, socials };

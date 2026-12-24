@@ -29,7 +29,7 @@ export function initLibrary(saved, recent) {
     if (!category && platform) url.searchParams.set('platform', platform);
     if (view === 'list') url.searchParams.set('view', view);
     if (subset) url.searchParams.set(subset, '1');
-    if (url.search && !['#about', '#contact', '#skills'].includes(url.hash)) url.hash = 'writeups';
+    if (url.search && url.hash !== '#top') url.hash = 'writeups';
     if (url.href !== location.href) history.replaceState(null, '', url);
   }
   function refresh(historyList) {
@@ -94,6 +94,7 @@ export function initLibrary(saved, recent) {
     updateUrl();
   }
   function focusSearch() {
+    if (location.hash === '#top') history.replaceState(null, '', '#writeups');
     library.scrollIntoView({ block: 'start' });
     q.focus({ preventScroll: true });
     q.select();
