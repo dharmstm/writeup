@@ -3,7 +3,7 @@ module.exports = function reader(item, icon) {
   const button = (action, label, id, text = '', attrs = '') =>
     `<button type="button" data-action="${action}" title="${label}" aria-label="${label}" ${attrs}>${id ? icon(id) : ''}${text}</button>`;
   const links = `<a target="_blank" rel="noopener" href="${pdf(item)}">Open PDF</a><a download href="${pdf(item)}">Download PDF</a>`;
-  return `<section id="reader" aria-label="PDF reader">
+  return `<section id="reader" data-pdf="${pdf(item)}" aria-label="PDF reader">
     <div class="pdf-shell">
       <div class="pdf-toolbar">
         <div role="group" aria-label="Page navigation">
@@ -18,8 +18,6 @@ module.exports = function reader(item, icon) {
         </div>
         <div role="group" aria-label="Document controls">
           ${button('search', 'Search within PDF', 'search', '', 'disabled aria-expanded="false" aria-controls="find"')}
-          <a href="${pdf(item)}" target="_blank" rel="noopener" title="Open PDF in new tab" aria-label="Open PDF in new tab">${icon('external-link')}</a>
-          <a download href="${pdf(item)}" aria-label="Download original PDF" title="Download original PDF">${icon('download')}</a>
           ${button('full', 'Enter fullscreen', 'maximize')}${button('exit', 'Exit fullscreen', 'minimize', '', 'hidden')}
           ${button('close', 'Close PDF reader', 'x')}
         </div>
@@ -36,7 +34,7 @@ module.exports = function reader(item, icon) {
       </div>
       <div class="note"><span>Use ← and → to turn pages</span><span role="status"></span></div>
     </div>
-    <div class="closed" hidden>${button('open', 'Open PDF reader', 'book-open', 'Open reader')}${links}</div>
+    <div class="closed" hidden>${button('open', 'Open PDF reader', 'book-open', 'Open reader')}</div>
     <dialog aria-label="Fullscreen PDF reader"></dialog>
   </section>`;
 };

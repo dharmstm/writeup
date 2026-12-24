@@ -90,8 +90,7 @@ function card(w) {
       ${tags(w)}
       <p>${esc(w.description)}</p>
       ${byline(w)}
-      <div class="card-actions"><a class="read" href="${w.articleUrl}" aria-label="Read writeup: ${esc(w.title)}">Read writeup ${icon('arrow-right')}</a>
-        ${copy(w)}<a class="tool" href="${pdf(w)}" download aria-label="Download ${esc(w.title)} PDF" title="Download PDF">${icon('download')}</a></div>
+      <div class="card-actions"><a class="read" href="${w.articleUrl}" aria-label="Read writeup: ${esc(w.title)}">Read writeup</a></div>
     </div></article>`;
 }
 function select(name, label, options) {

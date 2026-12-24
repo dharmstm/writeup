@@ -11,7 +11,7 @@ const progress = find('progress'),
   form = find('form');
 const query = form.querySelector('input'),
   result = form.querySelector('[role=status]');
-const url = find('a[download]').href;
+const url = new URL(reader.dataset.pdf, document.baseURI).href;
 const key = 'dharmstm:page:' + new URL(url).pathname;
 const library = new URL('../vendor/pdfjs/', import.meta.url);
 let api, doc, task, layer, currentText;

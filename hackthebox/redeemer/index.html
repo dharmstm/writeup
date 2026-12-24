@@ -36,7 +36,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://dharmstm.github.io/writeup/#author","name":"Dharmendra Kumar","alternateName":"dharmstm","url":"https://dharmstm.github.io/portfolio/","image":"https://dharmstm.github.io/writeup/assets/images/branding/logo.webp","sameAs":["https://github.com/dharmstm","https://www.linkedin.com/in/dharmstm/"],"jobTitle":"Penetration Tester & Security Researcher"},{"@type":"WebSite","@id":"https://dharmstm.github.io/writeup/#website","url":"https://dharmstm.github.io/writeup/","name":"dharmstm | Cybersecurity Writeups","author":{"@id":"https://dharmstm.github.io/writeup/#author"}},{"@type":["Article","BlogPosting"],"headline":"Redeemer Writeup","description":"An introduction to Redis, its command-line interface and the key-value data model.","articleSection":"Hack The Box","image":"https://dharmstm.github.io/writeup/assets/images/thumbnails/redeemer.webp","url":"https://dharmstm.github.io/writeup/hackthebox/redeemer/","mainEntityOfPage":"https://dharmstm.github.io/writeup/hackthebox/redeemer/","author":{"@id":"https://dharmstm.github.io/writeup/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dharmstm.github.io/writeup/"},{"@type":"ListItem","position":2,"name":"Hack The Box","item":"https://dharmstm.github.io/writeup/hackthebox/"},{"@type":"ListItem","position":3,"name":"Redeemer","item":"https://dharmstm.github.io/writeup/hackthebox/redeemer/"}]}]}</script>
   <link rel="modulepreload" href="/writeup/assets/js/library.js">
   <script type="module" src="/writeup/assets/js/main.js?v=7489e7c2706d"></script>
-  <script type="module" src="/writeup/assets/js/pdf-reader.js"></script>
+  <script type="module" src="/writeup/assets/js/pdf-reader.js?v=471e8071ed57"></script>
 </head>
 <body data-article="htb-redeemer">
 <a class="skip" href="#main">Skip to main content</a>
@@ -66,7 +66,7 @@
     <button class="tool save" data-save="htb-redeemer" aria-label="Bookmark Redeemer" aria-pressed="false" title="Bookmark"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#bookmark"></use></svg></button><button class="tool" data-copy="/writeup/hackthebox/redeemer/" aria-label="Copy link to Redeemer" title="Copy link"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#link-2"></use></svg></button><button hidden data-share class="tool" aria-label="Share writeup" title="Share"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#share-2"></use></svg></button>
     <a class="tool" href="mailto:?subject=Redeemer%20writeup&amp;body=https%3A%2F%2Fdharmstm.github.io%2Fwriteup%2Fhackthebox%2Fredeemer%2F" aria-label="Share by email" title="Share by email"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#mail"></use></svg></a></div>
   </div><img class="cover" src="/writeup/assets/images/thumbnails/redeemer.webp" srcset="/writeup/assets/images/thumbnails/redeemer-small.webp 480w, /writeup/assets/images/thumbnails/redeemer.webp 623w" sizes="(max-width:640px) 94vw, (max-width:960px) 45vw, 400px" alt="Christ the Redeemer above the clouds at sunset" width="800" height="350"></div>
-  <section id="reader" aria-label="PDF reader">
+  <section id="reader" data-pdf="/writeup/HTB/Redeemer-HTB.pdf" aria-label="PDF reader">
     <div class="pdf-shell">
       <div class="pdf-toolbar">
         <div role="group" aria-label="Page navigation">
@@ -81,8 +81,6 @@
         </div>
         <div role="group" aria-label="Document controls">
           <button type="button" data-action="search" title="Search within PDF" aria-label="Search within PDF" disabled aria-expanded="false" aria-controls="find"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#search"></use></svg></button>
-          <a href="/writeup/HTB/Redeemer-HTB.pdf" target="_blank" rel="noopener" title="Open PDF in new tab" aria-label="Open PDF in new tab"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#external-link"></use></svg></a>
-          <a download href="/writeup/HTB/Redeemer-HTB.pdf" aria-label="Download original PDF" title="Download original PDF"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#download"></use></svg></a>
           <button type="button" data-action="full" title="Enter fullscreen" aria-label="Enter fullscreen" ><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#maximize"></use></svg></button><button type="button" data-action="exit" title="Exit fullscreen" aria-label="Exit fullscreen" hidden><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#minimize"></use></svg></button>
           <button type="button" data-action="close" title="Close PDF reader" aria-label="Close PDF reader" ><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#x"></use></svg></button>
         </div>
@@ -99,7 +97,7 @@
       </div>
       <div class="note"><span>Use ← and → to turn pages</span><span role="status"></span></div>
     </div>
-    <div class="closed" hidden><button type="button" data-action="open" title="Open PDF reader" aria-label="Open PDF reader" ><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#book-open"></use></svg>Open reader</button><a target="_blank" rel="noopener" href="/writeup/HTB/Redeemer-HTB.pdf">Open PDF</a><a download href="/writeup/HTB/Redeemer-HTB.pdf">Download PDF</a></div>
+    <div class="closed" hidden><button type="button" data-action="open" title="Open PDF reader" aria-label="Open PDF reader" ><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#book-open"></use></svg>Open reader</button></div>
     <dialog aria-label="Fullscreen PDF reader"></dialog>
   </section>
   <nav class="adjacent" aria-label="Writeup navigation"><a href="/writeup/hackthebox/preignition/"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#arrow-left"></use></svg> Preignition</a>
@@ -113,8 +111,7 @@
       <div class="tags"><span>Linux</span><span>Telnet</span><span>Starting Point</span></div>
       <p>An introduction to Telnet and the Linux command line in the Starting Point series.</p>
       <div class="byline"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#user"></use></svg> Dharmendra Kumar<span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#clock"></use></svg> ≈ 20 min</span></div>
-      <div class="card-actions"><a class="read" href="/writeup/hackthebox/meow/" aria-label="Read writeup: Meow">Read writeup <svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#arrow-right"></use></svg></a>
-        <button class="tool" data-copy="/writeup/hackthebox/meow/" aria-label="Copy link to Meow" title="Copy link"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#link-2"></use></svg></button><a class="tool" href="/writeup/HTB/Meow-HTB.pdf" download aria-label="Download Meow PDF" title="Download PDF"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#download"></use></svg></a></div>
+      <div class="card-actions"><a class="read" href="/writeup/hackthebox/meow/" aria-label="Read writeup: Meow">Read writeup</a></div>
     </div></article>
 <article class="card" data-id="htb-dancing" data-platform="hackthebox" data-level="Easy" data-os="Windows" data-keywords="Dancing dancing Hack The Box Easy Windows An introduction to how Windows machines share files and folders over SMB. SMB File sharing Nmap Dharmendra Kumar HTB dharmstm HackTheBox" data-added="2026-06-15T23:05:29Z" data-minutes="">
     <div class="art"><a href="/writeup/hackthebox/dancing/" tabindex="-1" aria-label="Dancing"><picture><source media="(max-width:480px)" srcset="/writeup/assets/images/thumbnails/dancing-small.webp"><img class="cover" src="/writeup/assets/images/thumbnails/dancing.webp" srcset="/writeup/assets/images/thumbnails/dancing-small.webp 480w, /writeup/assets/images/thumbnails/dancing.webp 623w" sizes="(max-width:640px) 94vw, (max-width:960px) 45vw, 400px" alt="A dancer surrounded by turquoise light trails" width="800" height="350" loading="lazy" fetchpriority="low"></picture></a><button class="tool save" data-save="htb-dancing" aria-label="Bookmark Dancing" aria-pressed="false" title="Bookmark"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#bookmark"></use></svg></button></div>
@@ -124,8 +121,7 @@
       <div class="tags"><span>Windows</span><span>SMB</span><span>File sharing</span></div>
       <p>An introduction to how Windows machines share files and folders over SMB.</p>
       <div class="byline"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#user"></use></svg> Dharmendra Kumar</div>
-      <div class="card-actions"><a class="read" href="/writeup/hackthebox/dancing/" aria-label="Read writeup: Dancing">Read writeup <svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#arrow-right"></use></svg></a>
-        <button class="tool" data-copy="/writeup/hackthebox/dancing/" aria-label="Copy link to Dancing" title="Copy link"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#link-2"></use></svg></button><a class="tool" href="/writeup/HTB/Dancing-HTB.pdf" download aria-label="Download Dancing PDF" title="Download PDF"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#download"></use></svg></a></div>
+      <div class="card-actions"><a class="read" href="/writeup/hackthebox/dancing/" aria-label="Read writeup: Dancing">Read writeup</a></div>
     </div></article>
 <article class="card" data-id="htb-explosion" data-platform="hackthebox" data-level="Easy" data-os="Windows" data-keywords="Explosion explosion Hack The Box Easy Windows A comparison of graphical remote desktops and text-based remote sessions on Windows. RDP Remote desktop Nmap xfreerdp Dharmendra Kumar HTB dharmstm HackTheBox" data-added="2026-06-15T23:17:15Z" data-minutes="">
     <div class="art"><a href="/writeup/hackthebox/explosion/" tabindex="-1" aria-label="Explosion"><picture><source media="(max-width:480px)" srcset="/writeup/assets/images/thumbnails/explosion-small.webp"><img class="cover" src="/writeup/assets/images/thumbnails/explosion.webp" srcset="/writeup/assets/images/thumbnails/explosion-small.webp 480w, /writeup/assets/images/thumbnails/explosion.webp 623w" sizes="(max-width:640px) 94vw, (max-width:960px) 45vw, 400px" alt="A bright orange fireball over dark hills" width="800" height="350" loading="lazy" fetchpriority="low"></picture></a><button class="tool save" data-save="htb-explosion" aria-label="Bookmark Explosion" aria-pressed="false" title="Bookmark"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#bookmark"></use></svg></button></div>
@@ -135,8 +131,7 @@
       <div class="tags"><span>Windows</span><span>RDP</span><span>Remote desktop</span></div>
       <p>A comparison of graphical remote desktops and text-based remote sessions on Windows.</p>
       <div class="byline"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#user"></use></svg> Dharmendra Kumar</div>
-      <div class="card-actions"><a class="read" href="/writeup/hackthebox/explosion/" aria-label="Read writeup: Explosion">Read writeup <svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#arrow-right"></use></svg></a>
-        <button class="tool" data-copy="/writeup/hackthebox/explosion/" aria-label="Copy link to Explosion" title="Copy link"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#link-2"></use></svg></button><a class="tool" href="/writeup/HTB/Explosion-HTB.pdf" download aria-label="Download Explosion PDF" title="Download PDF"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/writeup/assets/icons/icons.svg#download"></use></svg></a></div>
+      <div class="card-actions"><a class="read" href="/writeup/hackthebox/explosion/" aria-label="Read writeup: Explosion">Read writeup</a></div>
     </div></article></div></section>
 </main>
 <footer class="site-footer"><div class="wrap">

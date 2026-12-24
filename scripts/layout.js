@@ -186,7 +186,7 @@ function page({ path, title, description, active, content, crumbs, list, item, e
   ${error ? '' : `<script type="application/ld+json">${schema(url, title, description, list, crumbs, item)}</script>`}
   <link rel="modulepreload" href="${base}assets/js/library.js">
   <script type="module" src="${asset('assets/js/main.js')}"></script>
-  ${item ? `<script type="module" src="${base}assets/js/pdf-reader.js"></script>` : ''}
+  ${item ? `<script type="module" src="${asset('assets/js/pdf-reader.js')}"></script>` : ''}
 </head>
 <body${item ? ` data-article="${item.id}"` : ''}>
 ${header(active)}
