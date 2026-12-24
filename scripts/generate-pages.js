@@ -12,7 +12,7 @@ const {
   write,
   inventory,
 } = require('./site');
-const { page, icon, photo, portfolio, socials } = require('./layout');
+const { page, icon, photo } = require('./layout');
 const reader = require('./reader');
 const generateSitemap = require('./generate-sitemap');
 const levels = ['Easy', 'Medium', 'Hard', 'Insane'];
@@ -20,8 +20,7 @@ const hero = `<section class="hero" id="hero">
   <div class="intro">
     <h1>Inside the <span>Lab</span></h1>
     <p>How I solved challenges on TryHackMe and Hack The Box.</p>
-    <div class="actions"><a class="btn primary" href="#writeups">Explore Writeups ${icon('arrow-down')}</a>
-    <a class="btn" href="${portfolio}">View Portfolio ${icon('arrow-up-right')}</a>${socials}</div>
+    <div class="actions"><a class="btn primary" href="#writeups">Explore Writeups ${icon('arrow-down')}</a></div>
   </div>
   <picture class="shield"><source media="(max-width:680px)" srcset="${base}assets/images/shield-640.webp"><img src="${base}assets/images/shield-1280.webp" srcset="${base}assets/images/shield-640.webp 640w, ${base}assets/images/shield-1280.webp 1280w" sizes="(max-width: 640px) 90vw, 52vw" alt="" width="1280" height="640" fetchpriority="high"></picture>
 </section>`;
